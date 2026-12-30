@@ -12,7 +12,7 @@ A local hackathon prototype built with Flask, SQLite, HTML, CSS and JavaScript.
    pip install -r requirements.txt
    python app.py
    ```
-4. Open http://127.0.0.1:5000
+4. Open http://localhost:5173.
 
 ## Included
 - Responsive dashboard inspired by the EcoTwin AI mockup
