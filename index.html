@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoTwin AI | Greener Campus</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">❧</span><div><b>EcoTwin AI</b><small>Predict · Act · Prove</small></div></div>
+  <nav>
+    <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-item" data-page="twin">⌘ <span>Digital Twin</span></button>
+    <button class="nav-item" data-page="detection">◉ <span>Detection Lab</span></button>
+    <button class="nav-item" data-page="planner">✧ <span>AI Mission Planner</span></button>
+    <button class="nav-item" data-page="simulator">▥ <span>What If? Simulator</span></button>
+    <button class="nav-item" data-page="report">▤ <span>Sustainability Report</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="leaf-art">🌱</div><p>A Greener Campus<br><strong>A Brighter Tomorrow</strong></p><small>EcoTwin prototype</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">CAMPUS SUSTAINABILITY PLATFORM</span><h1 id="page-title">Command Center</h1></div><div class="top-actions"><input id="search" placeholder="Search building or alert…"><span class="demo-tag">● DEMO DATA</span><div class="avatar">A</div></div></header>
+<div class="notice"><b>Prototype mode:</b> all baseline readings are simulated. Projected savings are estimates, not verified measurements.</div>
+<section id="dashboard-page" class="page">
+<div class="metrics">
+  <article class="metric water"><div class="metric-icon">💧</div><span>Water Usage</span><strong id="water-metric">48,250 <small>L/day</small></strong><small class="trend">↓ 12% vs last week</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric energy"><div class="metric-icon">ϟ</div><span>Energy Consumption</span><strong id="energy-metric">1,280 <small>kWh/day</small></strong><small class="trend">↓ 8% vs last week</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric issues"><div class="metric-icon">!</div><span>Active Issues</span><strong id="issue-count">5</strong><small id="issue-breakdown">2 Critical · 2 Medium · 1 Low</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></article>
+  <article class="metric health"><div class="metric-icon">❧</div><span>Campus Health Score</span><strong>82<small>/100</small></strong><small class="trend">↑ 6% vs last month</small><div class="health-ring">82</div></article>
+</div>
+<div class="dashboard-grid">
+  <article class="panel twin-panel"><div class="panel-head"><div><h2>⌘ Interactive Campus Digital Twin</h2><p>Choose a building to inspect its status</p></div><div class="segmented"><button class="selected" id="view-3d">3D View</button><button id="view-map">Map View</button></div></div>
+    <div class="campus-map" id="campus-map"><div class="map-water"></div><div class="path path-a"></div><div class="path path-b"></div>
+      <button class="building b-library" data-building="library"><span class="pin normal">●</span>Library</button>
+      <button class="building b-science" data-building="science"><span class="pin critical">●</span>Science Block</button>
+      <button class="building b-hostel" data-building="hostel"><span class="pin attention">●</span>Hostel</button>
+      <button class="building b-admin" data-building="admin"><span class="pin normal">●</span>Admin Block</button>
+      <button class="building b-cafe" data-building="cafeteria"><span class="pin attention">●</span>Cafeteria</button>
+      <button class="building b-sports" data-building="sports"><span class="pin normal">●</span>Sports Complex</button>
+      <div class="map-legend"><span>● Normal</span><span>● Attention</span><span>● Critical</span></div>
+    </div>
+    <div id="building-detail" class="building-detail">Select a building on the map to see its resource profile.</div>
+  </article>
+  <article class="panel alerts-panel"><div class="panel-head"><div><h2>★ Priority Alerts</h2><p>Issues requiring attention</p></div><button class="text-btn" id="new-alert-open">+ Add alert</button></div><div id="alerts-list" class="alerts-list"></div></article>
+  <article class="panel recommendation"><div class="panel-head"><div><h2>✧ AI Recommendation</h2><p>Actionable guidance for the selected issue</p></div><button class="text-btn" id="refresh-recommendation">Refresh ↗</button></div><div id="recommendation-content"></div></article>
+  <article class="panel simulator-mini"><div class="panel-head"><div><h2>▥ What If? Simulator</h2><p>Explore a possible reduction</p></div></div><label class="field-label">Resource <select id="resource-select"><option>Energy</option><option>Water</option></select></label><div class="range-row"><label for="reduction">Reduction target</label><b><span id="reduction-label">20</span>%</b></div><input id="reduction" type="range" min="0" max="50" value="20"><div class="projection"><div><small>Projected daily savings</small><strong id="projected-saving">256 kWh/day</strong></div><div><small>New daily usage</small><strong id="projected-usage">1,024 kWh/day</strong></div></div><canvas id="scenario-chart" height="120"></canvas><button class="primary-btn" id="open-simulator">Open full simulator</button></article>
+  <article class="panel impact"><div class="panel-head"><div><h2>❧ Sustainability Impact</h2><p>Prototype impact summary</p></div><button class="text-btn" data-page-link="report">View report →</button></div><div class="impact-grid"><div><span>💧</span><small>Water saved</small><b id="water-saved">12,500 L</b><em>Estimated</em></div><div><span>ϟ</span><small>Energy saved</small><b id="energy-saved">3,200 kWh</b><em>Estimated</em></div><div><span>🌲</span><small>CO₂ reduced</small><b>2.4 tons</b><em>Estimated</em></div><div><span>₹</span><small>Cost saved</small><b id="cost-saved">₹24,000</b><em>Estimated</em></div></div><div class="impact-banner">🌿 Making a Sustainable Campus<br><b>One Action at a Time</b></div></article>
+</div>
+</section>
+<section id="twin-page" class="page hidden"><div class="page-intro"><h2>Campus Digital Twin</h2><p>A map-style view of building-level resource signals. Select a building to view simulated readings.</p></div><div id="building-cards" class="building-cards"></div></section>
+<section id="detection-page" class="page hidden"><div class="page-intro"><h2>Detection Lab</h2><p>Log a computer-vision finding or simulate a detection for the demo. Real model inference is not configured in this version.</p></div><div class="panel form-panel"><h3>Detection event</h3><form id="detection-form"><label>Detection type<select name="category"><option>Waste</option><option>Water</option><option>Energy</option></select></label><label>Building<select name="building"><option>Hostel</option><option>Science Block</option><option>Cafeteria</option><option>Library</option><option>Admin Block</option></select></label><label>Confidence / severity<select name="severity"><option>Medium</option><option>Critical</option><option>Low</option></select></label><label>Observation<textarea name="description" required placeholder="Describe the detected issue…"></textarea></label><button class="primary-btn">Save detection as alert</button></form><p class="muted">For a real CV model, connect a pretrained classifier/detector to the API before claiming image recognition.</p></div></section>
+<section id="planner-page" class="page hidden"><div class="page-intro"><h2>AI Mission Planner</h2><p>Prioritize issues, generate a response checklist, and record completed interventions.</p></div><div class="panel form-panel"><h3>Build a response plan</h3><form id="planner-form"><label>Issue category<select name="category"><option>Water</option><option>Energy</option><option>Waste</option></select></label><label>Building<input name="building" value="Science Block" required></label><label>Severity<select name="severity"><option>Critical</option><option>Medium</option><option>Low</option></select></label><button class="primary-btn">Generate recommendation</button></form><div id="planner-output"></div></div></section>
+<section id="simulator-page" class="page hidden"><div class="page-intro"><h2>What If? Simulator</h2><p>Change a target and see the arithmetic projection. This is a planning estimate, not a forecast.</p></div><div class="panel form-panel"><label>Resource<select id="resource-select-full"><option>Energy</option><option>Water</option></select></label><label>Reduction target: <b><span id="full-reduction-label">20</span>%</b><input id="full-reduction" type="range" min="0" max="50" value="20"></label><div id="full-scenario-output" class="projection"></div><p class="muted">Method: baseline × reduction percentage. Financial estimate uses a fixed demo rate and must be replaced with local tariffs.</p></div></section>
+<section id="report-page" class="page hidden"><div class="page-intro"><h2>Proof of Sustainability</h2><p>Track recorded actions and distinguish simulated estimates from measured impact.</p></div><div class="panel report-panel"><div id="report-content"></div><button class="primary-btn" id="refresh-report">Refresh report</button></div></section>
+<footer>EcoTwin AI · Hackathon prototype · Simulated readings unless explicitly recorded</footer>
+</main></div>
+<div class="modal-backdrop hidden" id="alert-modal"><div class="modal"><button class="modal-close" data-close="alert-modal">×</button><h2>Add a campus alert</h2><form id="alert-form"><label>Title<input name="title" required placeholder="e.g. Overnight water flow"></label><label>Building<input name="building" required placeholder="Science Block"></label><label>Severity<select name="severity"><option>Critical</option><option>Medium</option><option>Low</option></select></label><label>Category<select name="category"><option>Water</option><option>Energy</option><option>Waste</option></select></label><label>Description<textarea name="description" required></textarea></label><label>Suggested action<input name="action" placeholder="Inspect valves and meters"></label><button class="primary-btn">Create alert</button></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
